@@ -111,4 +111,4 @@ curl --fail -X POST http://127.0.0.1:8000/api/v1/drift
 
 ## Consultancy enquiries
 
-For a scoped implementation, multi-cloud inventory review or configuration drift assessment, [Berrystock Solutions](https://berrystocksolutions.co.uk/) offers independent enterprise engineering consultancy. Live adoption requires authorised access, an agreed scope and environment-specific validation.
+For a scoped implementation, multi-cloud inventory review or configuration drift assessment, [Berrystock Solutions](https://berrystocksolutions.co.uk/cloud-infrastructure/) offers independent enterprise engineering consultancy. For controlled AI-assisted infrastructure diagnostics, see [Enterprise MCP Integration](https://berrystocksolutions.co.uk/mcp-integration/). Live adoption requires authorised access, an agreed scope and environment-specific validation.
