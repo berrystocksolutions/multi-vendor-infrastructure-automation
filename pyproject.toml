@@ -12,6 +12,10 @@ license = {text = "MIT"}
 authors = [{name = "berkeleyo"}]
 dependencies = ["defusedxml>=0.7,<1", "httpx>=0.27,<1", "pydantic>=2.9,<3", "PyYAML>=6.0,<7"]
 
+[project.urls]
+Repository = "https://github.com/berrystocksolutions/multi-vendor-infrastructure-automation"
+Documentation = "https://github.com/berrystocksolutions/multi-vendor-infrastructure-automation/blob/711fd51e11624f1a892b6ff5cb6e6bee8832a1e4/RUNBOOK.md"
+
 [project.optional-dependencies]
 aws = ["boto3>=1.35,<2"]
 azure = ["azure-identity>=1.19,<2", "azure-mgmt-network>=28,<30"]
