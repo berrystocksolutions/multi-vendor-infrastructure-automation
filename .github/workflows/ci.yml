@@ -38,6 +38,17 @@ jobs:
             jq --exit-status 'any(.resources[]; .provider == "cloudflare" and .name == "api.portfolio.example")'
           curl --fail --silent --show-error --max-time 5 --request POST "$api/api/v1/drift" |
             jq --exit-status '.in_sync == true and .items == []'
+  openwebui-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install --upgrade pip==26.3
+      - run: python -m pip install 'multi-vendor-infrastructure-automation==0.1.0'
+      - run: python -m unittest discover -s examples/openwebui -v
   dependency-security:
     runs-on: ubuntu-latest
     timeout-minutes: 10

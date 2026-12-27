@@ -78,6 +78,9 @@ See [RUNBOOK.md](RUNBOOK.md) and [security](docs/SECURITY.md).
 
 All sample infrastructure is invented. Domains use `.example`; IP addresses use RFC 5737 documentation ranges; identifiers are synthetic.
 
+For an offline, read-only comparison of supplied inventories in Open WebUI, see
+the [Open WebUI tool example](examples/openwebui/README.md).
+
 ## Version 0.2
 
 This release adds a FastAPI control plane and provider-neutral DNS, TLS and HTTP diagnostics while preserving the existing read-only CLI and provider adapters. It does not add provider mutations, Terraform execution, Kubernetes, AI-driven changes or live infrastructure deployment.
