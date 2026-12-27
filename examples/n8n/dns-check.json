@@ -3,15 +3,41 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Public DNS A record check\nRun the MVIA 0.2 source API on the same trusted host, bound to 127.0.0.1:18764. Set the hostname and an expected A record in the next node. The workflow fails on API errors, diagnostic errors, or a missing expected address. It makes no infrastructure changes. See the accompanying README for setup and security limitations.",
-        "height": 240,
-        "width": 540
+        "content": "### How it works\nThis manual check helps infrastructure engineers compare a public hostname's DNS A records with one expected IPv4 address. It calls the existing MVIA diagnostic, then returns the observed addresses when the expected address is present. The execution fails if the API or diagnostic fails, or the expected address is absent. It reads DNS only; it does not change configuration, verify a Cloudflare account, schedule checks, or send alerts. DNS answers can vary between resolvers and over time.\n\n### Setup\nUse self-hosted n8n 2.50.20 and MVIA 0.2 installed from source on the same trusted, single-user host and network namespace. Start the unauthenticated MVIA API on 127.0.0.1:18764; do not expose it through a proxy, tunnel, or public interface. Loopback does not isolate other local users or processes. See the [installation and security guide](https://github.com/berrystocksolutions/multi-vendor-infrastructure-automation/blob/main/examples/n8n/README.md).\n\nIn Configure DNS check, replace the example hostname and documentation-only address with a public hostname you may inspect and its expected A record. Run the manual trigger and inspect the final node. n8n Cloud and separate container networks cannot reach this loopback address as written. Do not weaken SSRF protection on shared or production instances. Stop the API when finished; execution logs may contain DNS information.",
+        "height": 580,
+        "width": 780
       },
       "id": "d27bbc08-5104-4f06-8d61-472dbd46ba42",
       "name": "Setup and limitations",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [-80, -260]
+      "position": [-80, -660]
+    },
+    {
+      "parameters": {
+        "content": "## Configure the check\nEnter a public hostname and the IPv4 address expected in its DNS answers.",
+        "height": 200,
+        "width": 420,
+        "color": 7
+      },
+      "id": "de911f66-701c-477b-86a3-dd5c06ec96b0",
+      "name": "Configure section",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-40, -40]
+    },
+    {
+      "parameters": {
+        "content": "## Check the result\nQuery the local diagnostic and fail the run if the expected A record is absent.",
+        "height": 200,
+        "width": 420,
+        "color": 7
+      },
+      "id": "844c1d52-2b9e-4e51-9bd6-b903cc9c230d",
+      "name": "Diagnostic section",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [400, -40]
     },
     {
       "parameters": {},
