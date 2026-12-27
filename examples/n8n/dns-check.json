@@ -1,0 +1,93 @@
+{
+  "name": "Check a public DNS A record with MVIA",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Public DNS A record check\nRun the MVIA 0.2 source API on the same trusted host, bound to 127.0.0.1:18764. Set the hostname and an expected A record in the next node. The workflow fails on API errors, diagnostic errors, or a missing expected address. It makes no infrastructure changes. See the accompanying README for setup and security limitations.",
+        "height": 240,
+        "width": 540
+      },
+      "id": "d27bbc08-5104-4f06-8d61-472dbd46ba42",
+      "name": "Setup and limitations",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-80, -260]
+    },
+    {
+      "parameters": {},
+      "id": "c1be63a3-88dc-4da5-8de6-e1ad4f1cfddb",
+      "name": "Start DNS check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 40]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ffb6445-b690-447f-942e-2ce9d301a27c",
+              "name": "hostname",
+              "value": "example.com",
+              "type": "string"
+            },
+            {
+              "id": "3d8973e1-e211-4ae7-b44b-586af92e6a14",
+              "name": "expectedAddress",
+              "value": "192.0.2.10",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aa4339da-8a58-4773-840b-d57a1fcc1b16",
+      "name": "Configure DNS check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 40]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18764/api/v1/diagnostics/dns",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ hostname: $json.hostname, record_types: ['A'] }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "94eea158-6d63-473c-9853-8675f7108d1d",
+      "name": "Run DNS diagnostic",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 40]
+    },
+    {
+      "parameters": {
+        "jsCode": "const config = $('Configure DNS check').first().json;\nconst result = $input.first().json;\nif (result.status !== 'ok' || !Array.isArray(result.records) || result.records.length === 0) {\n  throw new Error('DNS diagnostic did not return usable records: ' + JSON.stringify(result.errors ?? []));\n}\nconst expected = String(config.expectedAddress ?? '').trim();\nif (!expected) {\n  throw new Error('Configure an expected DNS A record before running the check');\n}\nconst observed = result.records.filter((record) => record.record_type === 'A').map((record) => record.value);\nif (!observed.includes(expected)) {\n  throw new Error('Expected DNS A record ' + expected + ' was not found; observed: ' + JSON.stringify(observed));\n}\nreturn [{ json: { hostname: result.hostname, expectedAddress: expected, observedAddresses: observed, matched: true } }];"
+      },
+      "id": "bf3b4b28-9a9f-43dd-bb9b-0b5544d3236f",
+      "name": "Check expected address",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 40]
+    }
+  ],
+  "connections": {
+    "Start DNS check": {
+      "main": [[{"node": "Configure DNS check", "type": "main", "index": 0}]]
+    },
+    "Configure DNS check": {
+      "main": [[{"node": "Run DNS diagnostic", "type": "main", "index": 0}]]
+    },
+    "Run DNS diagnostic": {
+      "main": [[{"node": "Check expected address", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

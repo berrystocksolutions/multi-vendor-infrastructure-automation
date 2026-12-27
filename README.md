@@ -80,6 +80,8 @@ All sample infrastructure is invented. Domains use `.example`; IP addresses use 
 
 For an offline, read-only comparison of supplied inventories in Open WebUI, see
 the [Open WebUI tool example](examples/openwebui/README.md).
+For a local n8n workflow that checks an expected public DNS address, see the
+[n8n DNS example](examples/n8n/README.md).
 
 ## Version 0.2
 
